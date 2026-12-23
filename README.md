@@ -108,7 +108,7 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - **New**, opening another project and closing the program never ask anything. A project that has a file is saved into it first. A session you never saved is gone, so press **Save** once if you want to keep it.
 - If saving fails (full disk, more than 4 GB of audio, a folder that cannot be written to), a window says so, and nothing is closed until you decide.
 - **One file.** A project holds all its audio, so that one file is all you send to a friend.
-- **Raw takes.** Every recording is also written as a WAV to `Downloads\Esmera recordings`, just as it came in. The project does not need these files. If a project is ever lost, drop them on a V or D track: each lands where it was recorded. The program never deletes them, so clear the folder yourself now and then.
+- **Raw takes.** In a saved project every recording is also written as a WAV to `Downloads\Esmera recordings`, just as it came in. The project does not need these files. If a project is ever lost, drop them on a V or D track: each lands where it was recorded. The program never deletes them, so clear the folder yourself now and then. Until the first save nothing is written there; the first save adds the takes you recorded before it, except those you deleted.
 - A project with a damaged recording opens without it, and is then saved under a new name.
 - Projects of earlier version 2 builds open; their sub-tracks become full sub-tracks.
 - Projects made while the program was called Ephemera (`.eph`) open as before.
