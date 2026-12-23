@@ -9,7 +9,8 @@ Esmera is one `.exe`. No installer, no registry entries, no config files, nothin
 - **Fixed structure.** A Beat track, artists and a Master. **+ Artist** adds everything an artist needs, already wired.
 - **Sub-tracks.** Every extra take or stem gets its own row under the track, with its own plugins, fader, mute and solo. The track itself is their bus.
 - **Your own skin.** Brightness, contrast, gamma, gloss, gradients and more, for the whole program and every plugin.
-- **16 built-in plugins, nothing else to install.** No third-party plugins, no scanning, no loading times.
+- **16 built-in plugins, and your own VST3s.** Every VST3 runs in its own process: if one crashes, the program keeps playing, the slot turns red, and a click starts the plugin again with its settings.
+- **Favourites.** Star the plugins you use and they sit on top of the list, on the number keys.
 - **Projects in one file**, with all the audio inside, lossless.
 - **Shared audio.** Uses Windows Audio (WASAPI shared mode), so your browser and player keep working.
 - **Automatic latency compensation**, also for the sidechain and for recordings.
@@ -67,6 +68,15 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - Arm a sub-track with **●** to record on it, through its own plugins and then those of the track.
 - Drag clips between sub-tracks and tracks. An empty sub-track stays until you delete it, because it may hold plugins.
 - Right-click a header: **Add empty sub-track**.
+
+## VST3 plugins and favourites
+
+- At every start the standard VST3 folder (`C:\Program Files\Common Files\VST3`) is scanned in the background, in a process of its own. **Rescan VST3** in the plugin list does it again. Shell containers (WaveShell) work too.
+- VST3s come after the built-in plugins in the list. Type to search by name or maker.
+- The complete state of a VST3 is saved in the project, copied with **Copy / Paste** and kept for a restart after a crash. Undo covers its knobs, not a whole preset change.
+- A plugin with a sidechain input gets it from the right-click menu of its slot.
+- A project with a VST3 that is missing on this computer still opens: the slot is red, and its settings stay in the project.
+- The star at the end of a row makes a plugin, built-in or VST3, a favourite. Favourites are on top of the list, so they get the first number keys and the others move down. **Save favourites** writes `default.favourites` next to the program; it is read at every start. Without that file there are no favourites.
 
 ## Toolbar
 
@@ -247,11 +257,12 @@ The keyboard always works as a US English one, whatever layout is chosen in Wind
 
 - Input monitoring goes through the latency compensation, so plugins with latency (Denoiser, Live Tuner) make it late. Bypass them while recording if that bothers you.
 - Audio is held in memory, so very long sessions use a lot of RAM.
-- No automation, no third-party plugins, no fades. This is by design.
+- No automation and no fades. This is by design.
+- Only 64-bit VST3 effects: no VST2, no CLAP, no instruments.
 
 ## Building from source
 
-C++17 with [JUCE](https://juce.com) 7.0.12 plus two small changes, for the skin colours and for quick key combinations: apply `juce-patches/skin-grading.patch` and `juce-patches/key-modifiers.patch` inside the JUCE folder. Put JUCE in a `JUCE` folder next to `CMakeLists.txt`. Cross-compiling from Linux uses MinGW (`x86_64-w64-mingw32-g++-posix`) and links statically.
+C++17 with [JUCE](https://juce.com) 7.0.12 plus three small changes, for the skin colours, for quick key combinations and for VST3 containers: apply `juce-patches/skin-grading.patch` and `juce-patches/key-modifiers.patch` inside the JUCE folder, and copy `juce_VST3PluginFormat.cpp` and `.h` from there over the ones in `modules/juce_audio_processors/format_types`. Put JUCE in a `JUCE` folder next to `CMakeLists.txt`. Cross-compiling from Linux uses MinGW (`x86_64-w64-mingw32-g++-posix`) and links statically.
 
 ```
 cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake -DCMAKE_BUILD_TYPE=Release
@@ -269,6 +280,8 @@ cmake --build build
 | `zs_denoise.h`, `zs_tune.h` | Denoiser and Live Tuner engines |
 | `zs_skin.h` | The look: materials, keys, displays, meters, logo, skins |
 | `zs_common.h` | Shared types: parameters, filters |
+| `zs_remote.h` | VST3 plugins in processes of their own, and the scan |
+| `shm.cpp`, `shm.h` | Shared memory and events between the processes |
 | `zs_win.cpp`, `zs_win.h` | Window ownership and focus on Windows |
 | `fonts/`, `icon/` | Embedded typeface and program icon |
 
