@@ -105,10 +105,14 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - **Open** (Ctrl+O), or drop a `.esmera` file on the window. If the project has a loop, the playhead stands at its start.
 - Audio is stored as 32-bit float, so nothing is lost. The file is an ordinary zip with WAVs inside: rename it to `.zip` and you can take the recordings out without Esmera.
 - A save is written next to the old file first and replaces it only when it is complete, so a failed save never damages the project.
-- **New**, opening another project and closing the program never ask anything. A project that has a file is saved into it first. A session you never saved is gone, so press **Save** once if you want to keep it. While you work, nothing is written in the background.
+- **New**, opening another project and closing the program never ask anything. A project that has a file is saved into it first. A session you never saved is gone, so press **Save** once if you want to keep it.
+- If saving fails (full disk, more than 4 GB of audio, a folder that cannot be written to), a window says so, and nothing is closed until you decide.
+- **One file.** A project holds all its audio, so that one file is all you send to a friend.
+- **Raw takes.** Every recording is also written as a WAV to `Downloads\Esmera recordings`, just as it came in. The project does not need these files. If a project is ever lost, drop them on a V or D track: each lands where it was recorded. The program never deletes them, so clear the folder yourself now and then.
+- A project with a damaged recording opens without it, and is then saved under a new name.
 - Projects of earlier version 2 builds open; their sub-tracks become full sub-tracks.
 - Projects made while the program was called Ephemera (`.eph`) open as before.
-- A project opened at another sample rate is converted. A project can hold up to 2 GB of audio (about 90 minutes of stereo or 3 hours of mono at 48 kHz).
+- A project opened at another sample rate is converted. A project can hold up to 4 GB of audio (about 170 minutes of stereo or twice that of mono at 48 kHz).
 
 ## Editing
 
