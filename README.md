@@ -101,11 +101,11 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 ## Projects
 
 - **Save** (Ctrl+S) writes one `.esmera` file with everything in it: audio, clips, sub-tracks, plugins and their settings, volumes, tempo, loop and the Listen volume. **Ctrl+Shift+S** saves under another name.
-- **New** (Ctrl+N) starts an empty project. If the current one has a file, it is saved into it first, without asking. If it was never saved and holds audio, you are asked. The Listen volume goes back to 0 dB. The new project has no file until you save it.
+- **New** (Ctrl+N) starts an empty project. If the current one has a file, it is saved into it first, without asking. If it was never saved, it is gone. The Listen volume goes back to 0 dB. The new project has no file until you save it.
 - **Open** (Ctrl+O), or drop a `.esmera` file on the window. If the project has a loop, the playhead stands at its start.
 - Audio is stored as 32-bit float, so nothing is lost. The file is an ordinary zip with WAVs inside: rename it to `.zip` and you can take the recordings out without Esmera.
 - A save is written next to the old file first and replaces it only when it is complete, so a failed save never damages the project.
-- Closing a saved project with changes asks whether to save them. A session you never saved closes without questions and is gone. There is no autosave and nothing is written in the background.
+- **New**, opening another project and closing the program never ask anything. A project that has a file is saved into it first. A session you never saved is gone, so press **Save** once if you want to keep it. While you work, nothing is written in the background.
 - Projects of earlier version 2 builds open; their sub-tracks become full sub-tracks.
 - Projects made while the program was called Ephemera (`.eph`) open as before.
 - A project opened at another sample rate is converted. A project can hold up to 2 GB of audio (about 90 minutes of stereo or 3 hours of mono at 48 kHz).
@@ -121,7 +121,7 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - **Dropped audio files** (WAV, AIFF, FLAC, MP3, OGG) land on the track under the mouse. On an empty track they start at the beginning, otherwise at the mouse.
 - **Clip edges:** drag the left or right edge of a clip (Move tool) to shorten it or to open it up again: what was cut away is still there, up to the full length of the recording or the next clip on the row. Snaps to the grid, Alt: free. Selected clips follow together. Edges that cut into the sound get a 1.3 ms ramp so they do not click.
 - **Clip gain:** drag the lower edge of a clip up or down (Move tool; a white grip shows under the mouse). The waveform and a dB tag show the result. Ctrl or Shift: fine. Double-click the edge: back to 0 dB. With several clips selected, all of them follow. Range -36 to +24 dB. A cut between two clips with different gain is bridged over 5 ms, so it does not click.
-- **Trim** removes the silence (below -50 dBFS) at the start and end of every clip on that track and its sub-tracks, removes DC offset, and moves the track to the start of the timeline. The timing between its clips stays the same. Use it on files that begin with silence; a vocal recorded to the beat would lose its place.
+- **Trim** removes silence (below -50 dBFS) and DC offset and moves the track to the start of the timeline. If there are sub-tracks, for example the stems of a beat, all rows are cut by the same amount: the row that sounds first decides how much goes off the front, the one that sounds last how much off the end. So stems stay in time and keep a common start. Single clicks and hiss far below the loudest stem do not count as sound, and the line at the bottom names the row that sounds first. On a single row every clip loses its own silence, and the timing between the clips stays the same. Use it on files that begin with silence; a vocal recorded to the beat would lose its place.
 - The grid follows the BPM and snaps to 1/16 notes. Hold **Alt** to place things freely.
 - **Ctrl+C** copies the selected clips, **Ctrl+V** pastes them at the mouse cursor, **Ctrl+B** duplicates the selection right after itself, **Delete** removes it, **Ctrl+A** selects everything.
 - **Loop:** right-drag on the ruler sets it, right-click clears it.
@@ -280,6 +280,7 @@ cmake --build build
 | `zs_denoise.h`, `zs_tune.h` | Denoiser and Live Tuner engines |
 | `zs_skin.h` | The look: materials, keys, displays, meters, logo, skins |
 | `zs_common.h` | Shared types: parameters, filters |
+| `zs_trim.h` | Trim |
 | `zs_remote.h` | VST3 plugins in processes of their own, and the scan |
 | `shm.cpp`, `shm.h` | Shared memory and events between the processes |
 | `zs_win.cpp`, `zs_win.h` | Window ownership and focus on Windows |
