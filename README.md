@@ -11,11 +11,13 @@ Esmera is one `.exe`. No installer, no registry entries, no config files, nothin
 - **Your own skin.** Brightness, contrast, gamma, gloss, gradients and more, for the whole program and every plugin.
 - **16 built-in plugins, and your own VST3s.** Every VST3 runs in its own process: if one crashes, the program keeps playing, the slot turns red, and a click starts the plugin again with its settings.
 - **Favourites.** Star the plugins you use and they sit on top of the list, on the number keys.
+- **Automation.** Draw a smooth curve or set points: volume and every knob, VST3s too, on tracks, buses and the master.
+- **Fades, crossfades and Export**, faster than playing.
 - **Projects in one file**, with all the audio inside, lossless.
 - **Shared audio.** Uses Windows Audio (WASAPI shared mode), so your browser and player keep working.
 - **Automatic latency compensation**, also for the sidechain and for recordings.
 - **Clean.** The mixer and the dynamics add no saturation. Faders, mutes and solos glide, so nothing clicks.
-- **Light.** Textures are drawn once and reused, so it runs on old computers.
+- **Light.** Rows that are silent rest, plugins included, and nothing is scanned at the start.
 
 ## Quick start
 
@@ -71,12 +73,12 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 
 ## VST3 plugins and favourites
 
-- At every start the standard VST3 folder (`C:\Program Files\Common Files\VST3`) is scanned in the background, in a process of its own. **Rescan VST3** in the plugin list does it again. Shell containers (WaveShell) work too.
+- **Find VST3** in the plugin list looks through `C:\Program Files\Common Files\VST3`, in a process of its own. It is done only when you click it; the list is kept in `Esmera.plugins` next to the program. After installing something, **Rescan VST3** loads only what is new or updated. Shell containers (WaveShell) work too.
 - VST3s come after the built-in plugins in the list. Type to search by name or maker.
 - The complete state of a VST3 is saved in the project, copied with **Copy / Paste** and kept for a restart after a crash. Undo covers its knobs, not a whole preset change.
 - A plugin with a sidechain input gets it from the right-click menu of its slot.
 - A project with a VST3 that is missing on this computer still opens: the slot is red, and its settings stay in the project.
-- The star at the end of a row makes a plugin, built-in or VST3, a favourite. Favourites are on top of the list, so they get the first number keys and the others move down. **Save favourites** writes `default.favourites` next to the program; it is read at every start. Without that file there are no favourites.
+- The star at the end of a row makes a plugin, built-in or VST3, a favourite, at once and for good: it is written to `default.favourites` next to the program. Favourites are on top of the list, so they get the first number keys and the others move down.
 
 ## Toolbar
 
@@ -89,13 +91,14 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 | **Move (V), Cut (C), Select (S)** | Playlist tools. |
 | **+ / -** | Zoom (also Ctrl + mouse wheel). |
 | **BPM** | Drag for 1 BPM steps, Ctrl / Shift / right-drag for 0.01, mouse wheel for 1 (Ctrl: 0.1), double-click to type. |
-| **Metronome** + knob | Heard on the speakers only, never recorded. |
+| **Metro** + knob | Heard on the speakers only, never recorded. |
 | **+ Artist** | Adds an artist. |
 | **Import** | Loads audio files, each onto a sub-track of **Beat** of its own; drag them to any other row from there. If Beat is empty they start at the beginning, otherwise at the playhead. To put a file straight on another row, drop it there. |
 | **Open / Save** | See [Projects](#projects). |
+| **Export** | See [Exporting](#exporting). |
 | Arrows | Undo and redo. |
 | **Listen** | Your listening volume. Never changes what is recorded or exported. |
-| **Audio...** | Input and output device, sample rate, buffer size. When the sample rate changes, playback stops and the whole project is converted to it: recordings, positions, loop and undo history. Going back to the old rate brings back the original samples. |
+| **Audio** | Input and output device, sample rate, buffer size. When the sample rate changes, playback stops and the whole project is converted to it: recordings, positions, loop and undo history. Going back to the old rate brings back the original samples. |
 | **Skin** | See [Skins](#skins). |
 
 ## Projects
@@ -125,11 +128,24 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - **Dropped audio files** (WAV, AIFF, FLAC, MP3, OGG) land on the track under the mouse. On an empty track they start at the beginning, otherwise at the mouse.
 - **Clip edges:** drag the left or right edge of a clip (Move tool) to shorten it or to open it up again: what was cut away is still there, up to the full length of the recording or the next clip on the row. Snaps to the grid, Alt: free. Selected clips follow together. Edges that cut into the sound get a 1.3 ms ramp so they do not click.
 - **Clip gain:** drag the lower edge of a clip up or down (Move tool; a white grip shows under the mouse). The waveform and a dB tag show the result. Ctrl or Shift: fine. Double-click the edge: back to 0 dB. With several clips selected, all of them follow. Range -36 to +24 dB. A cut between two clips with different gain is bridged over 5 ms, so it does not click.
+- **Fades:** drag the small white square in the upper left or right corner of a clip (Move tool). Double-click it: no fade. Selected clips follow together.
+- **Crossfades:** pull the edge of a clip over its neighbour, or move a clip up to half a second over it. Or select clips that touch and press **X**; X again takes it back. A bigger overlap still goes to a sub-track.
 - **Trim** removes silence (below -50 dBFS) and DC offset and moves the track to the start of the timeline. If there are sub-tracks, for example the stems of a beat, all rows are cut by the same amount: the row that sounds first decides how much goes off the front, the one that sounds last how much off the end. So stems stay in time and keep a common start. Single clicks and hiss far below the loudest stem do not count as sound, and the line at the bottom names the row that sounds first. On a single row every clip loses its own silence, and the timing between the clips stays the same. Use it on files that begin with silence; a vocal recorded to the beat would lose its place.
 - The grid follows the BPM and snaps to 1/16 notes. Hold **Alt** to place things freely.
 - **Ctrl+C** copies the selected clips, **Ctrl+V** pastes them at the mouse cursor, **Ctrl+B** duplicates the selection right after itself, **Delete** removes it, **Ctrl+A** selects everything.
 - **Loop:** right-drag on the ruler sets it, right-click clears it.
 - **Undo** (Ctrl+Z) and **redo** (Ctrl+Y or Ctrl+Shift+Z) cover clips, recordings, sub-tracks, artists, mutes, solos, volumes, plugins and every knob.
+
+## Automation
+
+The keys are in the corner left of the ruler. It works on tracks, sub-tracks, buses and the master, for the volume, wet / dry and gains of a slot, and every knob of a built-in plugin or VST3.
+
+- **Learn (L):** press it, then move the knob or fader you want to automate, here or in a plugin window. Its row takes it. The movement itself is not written down.
+- **Draw (D):** draw with the mouse. What you draw becomes one smooth curve. Right button: erase.
+- **Point (P):** click to set a point, drag it. Snaps to the grid, Alt: free. Right button: remove.
+- In Draw and Point the name on the left of a row chooses the control, switches its curve off or removes it. Bold entries have a curve.
+- The volume curve of the **master** lies behind its last plugin, so a limiter does not pull a fade out up again. A Recorder or a Loudness Meter at the end gets what you hear.
+- Curves are saved in the project, covered by undo, and heard in Export. They stay where they are on the timeline when clips are moved.
 
 ## Recording
 
@@ -200,11 +216,15 @@ Every window the program opens belongs to the main window: it stays above it, mi
 | **Space** | Reverb and delay in one. **Reverb** and **Delay** amount knobs, **Dry** level, **Time** (reverb decay in seconds, drag the box), **Rate** (delay synced to the BPM, 1/1 to 1/16 including dotted and triplet) with **Ping-pong**, **VRB DUCK** and **DLY DUCK** (turn the reverb or delay down while the dry signal plays, so the vocal stays clear), and a **tone slider** under it (left darker, right brighter) for both effects. **Low cut** (20 Hz to 1 kHz) and **High cut** (1 to 20 kHz) filter only the reverb and delay, never the dry signal; at the ends of their ranges they are off. In / Duck / Out meters for each effect, In / Out gain. The Space knobs turn finer than the others: a longer drag covers the full range, and each mouse wheel notch moves 1%. |
 | **Stereo FX** | One-knob stereo effects. Pick a mode with the arrows, then turn the big **SFX** knob: **Pitch Widener** (left a little higher, right a little lower, for width), **Chorus** (three voices across the stereo field), **Mega Mod** (deep stereo flanging with slow auto-pan), **Phaser** (6-stage stereo phaser), **Unison** (four detuned voices). The left and right sides are modulated as mirror images, so the effect is wide but never leans to one side. SFX is at 1.00 by default. In / Out gain and meters. |
 | **Stereo Widener** | Mid/side width control. |
-| **Recorder** | Records whatever reaches its slot to a WAV file. This is how you export. See below. |
+| **Recorder** | Records whatever reaches its slot to a WAV file. See below. |
 
-## Exporting with the Recorder
+## Exporting
 
-There is no "Export" or "Bounce" dialog. Exporting is done by the **Recorder**, a plugin that records whatever reaches its slot:
+**Export** (Ctrl+E) asks for a name and writes a 24-bit WAV, faster than playing it. With a loop set it is exactly the loop, otherwise the whole song with the last echo. Mute, solo and automation count; Listen and the metronome do not. If the mix is louder than a file can hold, all of it is turned down, nothing is clipped.
+
+### Recorder
+
+The **Recorder** is a plugin that records whatever reaches its slot while you listen:
 
 1. Put **Recorder** in the last used insert slot of the **Master** row.
 2. Press **Record** in the Recorder, then **Play** the part of the song you want.
@@ -224,6 +244,9 @@ The Recorder can also sit on a single track or a bus to record just that part of
 | Home | Go to the start |
 | R | Record / stop recording |
 | V / C / S | Move / Cut / Select tool |
+| L / D / P | Automation: Learn, Draw, Point |
+| X | Crossfade the selected clips with the ones they touch, again: undo that |
+| Ctrl+E | Export |
 | Ctrl+S, Ctrl+Shift+S | Save, save as |
 | Ctrl+N | New project |
 | Ctrl+O | Open |
@@ -261,12 +284,11 @@ The keyboard always works as a US English one, whatever layout is chosen in Wind
 
 - Input monitoring goes through the latency compensation, so plugins with latency (Denoiser, Live Tuner) make it late. Bypass them while recording if that bothers you.
 - Audio is held in memory, so very long sessions use a lot of RAM.
-- No automation and no fades. This is by design.
 - Only 64-bit VST3 effects: no VST2, no CLAP, no instruments.
 
 ## Building from source
 
-C++17 with [JUCE](https://juce.com) 7.0.12 plus three small changes, for the skin colours, for quick key combinations and for VST3 containers: apply `juce-patches/skin-grading.patch` and `juce-patches/key-modifiers.patch` inside the JUCE folder, and copy `juce_VST3PluginFormat.cpp` and `.h` from there over the ones in `modules/juce_audio_processors/format_types`. Put JUCE in a `JUCE` folder next to `CMakeLists.txt`. Cross-compiling from Linux uses MinGW (`x86_64-w64-mingw32-g++-posix`) and links statically.
+C++17 with [JUCE](https://juce.com) 7.0.12 plus small changes, for the skin colours, for quick key combinations, for the picture on older Wine (`screen-clock.patch`) and for VST3 containers: apply `juce-patches/skin-grading.patch` and `juce-patches/key-modifiers.patch` inside the JUCE folder, and copy `juce_VST3PluginFormat.cpp` and `.h` from there over the ones in `modules/juce_audio_processors/format_types`. Put JUCE in a `JUCE` folder next to `CMakeLists.txt`. Cross-compiling from Linux uses MinGW (`x86_64-w64-mingw32-g++-posix`) and links statically.
 
 ```
 cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake -DCMAKE_BUILD_TYPE=Release
@@ -284,6 +306,8 @@ cmake --build build
 | `zs_denoise.h`, `zs_tune.h` | Denoiser and Live Tuner engines |
 | `zs_skin.h` | The look: materials, keys, displays, meters, logo, skins |
 | `zs_common.h` | Shared types: parameters, filters |
+| `zs_auto.h` | Automation curves |
+| `math/` | Fast exp, log, pow, sin and cos from musl (MIT): the ones of MinGW are 6 to 18 times slower |
 | `zs_trim.h` | Trim |
 | `zs_remote.h` | VST3 plugins in processes of their own, and the scan |
 | `shm.cpp`, `shm.h` | Shared memory and events between the processes |
