@@ -74,6 +74,7 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 ## VST3 plugins and favourites
 
 - **Find VST3** in the plugin list looks through `C:\Program Files\Common Files\VST3`, in a process of its own. It is done only when you click it; the list is kept in `Esmera.plugins` next to the program. After installing something, **Rescan VST3** loads only what is new or updated. Shell containers (WaveShell) work too.
+- Plugins made with **Patcher** (it comes with Skrap) belong into the folder `Plugins` next to `Esmera.exe`. They are in the list without a scan.
 - VST3s come after the built-in plugins in the list. Type to search by name or maker.
 - The complete state of a VST3 is saved in the project, copied with **Copy / Paste** and kept for a restart after a crash. Undo covers its knobs, not a whole preset change.
 - A plugin with a sidechain input gets it from the right-click menu of its slot.
@@ -111,7 +112,7 @@ A track is the bus of its sub-tracks: they run through its plugins and fader tog
 - **New**, opening another project and closing the program never ask anything. A project that has a file is saved into it first. A session you never saved is gone, so press **Save** once if you want to keep it.
 - If saving fails (full disk, more than 4 GB of audio, a folder that cannot be written to), a window says so, and nothing is closed until you decide.
 - **One file.** A project holds all its audio, so that one file is all you send to a friend.
-- **Raw takes.** In a saved project every recording is also written as a WAV to `Downloads\Esmera recordings`, just as it came in. The project does not need these files. If a project is ever lost, drop them on a V or D track: each lands where it was recorded. The program never deletes them, so clear the folder yourself now and then. Until the first save nothing is written there; the first save adds the takes you recorded before it, except those you deleted.
+- **Raw takes.** In a saved project every recording is also written as a WAV to the folder `Vocal Recordings` next to the program (without that folder: to `Downloads\Esmera recordings`), just as it came in. The project does not need these files. If a project is ever lost, drop them on a V or D track: each lands where it was recorded. The program never deletes them, so clear the folder yourself now and then. Until the first save nothing is written there; the first save adds the takes you recorded before it, except those you deleted.
 - A project with a damaged recording opens without it, and is then saved under a new name.
 - Projects of earlier version 2 builds open; their sub-tracks become full sub-tracks.
 - Projects made while the program was called Ephemera (`.eph`) open as before.
