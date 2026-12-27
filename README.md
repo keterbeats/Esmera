@@ -1,5 +1,9 @@
 # Esmera
 
+### [Download Esmera](https://github.com/keterbeats/Esmera/raw/HEAD/Esmera.zip)
+
+Unpack the ZIP where you like and start `Esmera.exe`. Windows may warn you, because the program has no paid signature: **More info**, then **Run anyway**.
+
 A portable, single-window DAW for Windows made for one job: recording, mixing and mastering vocals over a beat.
 
 Esmera is one `.exe`. No installer, no registry entries, no config files, nothing to download later. The structure of a session is fixed, so there is no routing to build: you drop in a beat, record, mix and render. A session is gone when you close the window, unless you save it.
