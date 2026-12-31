@@ -6,7 +6,7 @@ Unpack the ZIP where you like and start `Esmera.exe`. Windows may warn you, beca
 
 A portable, single-window DAW for Windows made for one job: recording, mixing and mastering vocals over a beat.
 
-Esmera is one `.exe`. No installer, no registry entries, no config files, nothing to download later. The structure of a session is fixed, so there is no routing to build: you drop in a beat, record, mix and render. A session is gone when you close the window, unless you save it.
+Esmera is one `.exe`. No installer, no registry entries, nothing to download later. The first start puts a shortcut on the desktop, once (`Esmera.ini` next to the program remembers it). The structure of a session is fixed, so there is no routing to build: you drop in a beat, record, mix and render. A session is gone when you close the window, unless you save it.
 
 ## Highlights
 
